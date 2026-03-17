@@ -1,0 +1,578 @@
+/*
+ * Portfolio Theme - Liquid Glass / Apple Vision Pro Inspired
+ * Design Principles: Deep depth, layered translucency, soft neumorphism.
+ */
+
+:root {
+    /* Color System */
+    --bg-deep: #000000;
+    --bg-charcoal: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #C0C0C0;
+    /* Silver as requested */
+    --accent-blue: #0A84FF;
+    /* iOS System Blue */
+    --accent-purple: #BF5AF2;
+    /* iOS System Purple */
+
+    /* Liquid Glass Material */
+    --glass-blur: blur(28px) saturate(160%);
+    --glass-bg: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.07) 0%,
+            rgba(255, 255, 255, 0.03) 100%);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+
+    /* Neumorphic/Depth Shadows */
+    --shadow-soft:
+        15px 15px 35px rgba(0, 0, 0, 0.6),
+        -5px -5px 15px rgba(255, 255, 255, 0.04),
+        inset 0px 0px 0px 1px rgba(255, 255, 255, 0.08);
+    /* Simulated bezel */
+
+    --shadow-hover:
+        20px 20px 40px rgba(0, 0, 0, 0.7),
+        -5px -5px 20px rgba(255, 255, 255, 0.06),
+        inset 0px 0px 0px 1px rgba(255, 255, 255, 0.15);
+
+    --nav-height: 70px;
+    --radius-card: 24px;
+    --radius-pill: 999px;
+}
+
+/* 1. Global Reset & Typography */
+body {
+    background-color: var(--bg-deep);
+    background-image: url('../img/bg-main.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ... existing code ... */
+
+/* Background Blobs (Hidden as image replaces them) */
+.bg-blob {
+    display: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+p,
+span,
+li,
+small,
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* 2. Glass Combinators */
+
+/* Base Liquid Card */
+.glass-card,
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Liquid Reflection Overlay */
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(130deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                transparent 40%,
+                transparent 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+}
+
+.glass-panel {
+    padding: 2.5rem;
+    /* Safe padding for rounded corners */
+}
+
+.glass-card {
+    padding: 3rem;
+    /* Extra spacious for cards */
+}
+
+.glass-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.09) 0%,
+            rgba(255, 255, 255, 0.04) 100%);
+}
+
+/* 3. Navigation (Floating Island) */
+.navbar {
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    height: var(--nav-height);
+    transition: all 0.4s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-pill);
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* 4. Buttons (Pill-shaped, Neumorphic) */
+.btn {
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 12px 32px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary-glass {
+    background: linear-gradient(135deg, rgba(10, 132, 255, 0.2), rgba(10, 132, 255, 0.1));
+    color: #fff;
+    box-shadow:
+        5px 5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(10, 132, 255, 0.3),
+        inset 0 2px 5px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary-glass:hover {
+    background: linear-gradient(135deg, rgba(10, 132, 255, 0.4), rgba(10, 132, 255, 0.2));
+    transform: scale(1.05);
+    color: #fff;
+    box-shadow:
+        0 0 20px rgba(10, 132, 255, 0.4),
+        inset 0 0 0 1px rgba(10, 132, 255, 0.5);
+}
+
+.btn-outline-glass {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+.btn-outline-glass:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+}
+
+
+/* 5. Typography & Text Gradients */
+.text-gradient-primary {
+    background: linear-gradient(120deg, #fff 0%, #A1D4FB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 6. Form Elements (Liquid Inputs) */
+.form-control-glass {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: #fff;
+    padding: 15px 20px;
+    box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.form-control-glass:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-blue);
+    color: #fff;
+    box-shadow:
+        inset 2px 2px 8px rgba(0, 0, 0, 0.6),
+        0 0 0 3px rgba(10, 132, 255, 0.2);
+    outline: none;
+}
+
+/* 7. Components & Utilities */
+.progress {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 99px;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+    padding: 2px;
+}
+
+.progress-bar {
+    border-radius: 99px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.profile-img-container {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
+    box-shadow: var(--shadow-soft);
+    margin: 0 auto;
+}
+
+.profile-img {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.1);
+}
+
+.section-padding {
+    padding: 120px 0;
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+
+    .glass-card,
+    .glass-panel {
+        padding: 2rem;
+        /* Reduced but safe padding for mobile */
+    }
+
+    .display-2 {
+        font-size: 2.8rem;
+    }
+
+    .display-3 {
+        font-size: 2.2rem;
+    }
+
+    .profile-img-container {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+/* Animations included from libraries, adding custom float */
+@keyframes fluid-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    33% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    66% {
+        transform: translateY(5px) rotate(-1deg);
+    }
+}
+
+.animate-float {
+    animation: fluid-float 8s ease-in-out infinite;
+}
+
+/* Background Blobs (Softer) */
+/* Background Blobs (Prominent) */
+/* Background Blobs (Hidden) */
+.bg-blob {
+    display: none;
+}
+
+.blob-1 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+}
+
+/* Massive Hero Typography */
+.hero-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.hero-title-massive {
+    font-family: 'Anton', sans-serif;
+    font-size: 13vw;
+    line-height: 0.85;
+    text-transform: uppercase;
+    font-weight: 400;
+    /* Anton is bold by default */
+    background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Standard property added */
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+/* Reference-Exact Shapes */
+.skill-element {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.skill-element:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 20;
+    cursor: default;
+}
+
+/* 1. App Icon (Replaces Figma) for PHP */
+.shape-icon-square {
+    top: 25%;
+    left: 18%;
+    width: 90px;
+    height: 90px;
+    background: #1e1e1e;
+    /* Dark Grey/Black */
+    border-radius: 22px;
+    /* iOS style radius */
+    font-size: 2.5rem;
+    color: #777BB4;
+    /* PHP Purple */
+    transform: rotate(-5deg);
+}
+
+/* 2. Purple Sticker (Senior Visual Designer) for Full Stack */
+.shape-sticker-purple {
+    top: 15%;
+    right: 28%;
+    background-color: #5D3FD3;
+    /* Vibrant Purple */
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    text-align: center;
+    transform: rotate(6deg);
+    min-width: 140px;
+}
+
+/* 3. Pink Pill (Branding) for Creative */
+.shape-pill-pink {
+    bottom: 35%;
+    left: 8%;
+    background-color: transparent;
+    border: 2px solid #FF00FF;
+    /* Magenta */
+    color: #fff;
+    /* Keep text white for readability on black */
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transform: rotate(-2deg);
+    background: rgba(255, 0, 255, 0.1);
+    /* Slight tint */
+}
+
+/* 4. Green Pill (Visual Design) for Frontend */
+.shape-pill-green {
+    top: 28%;
+    right: 15%;
+    background-color: #CCFF00;
+    /* Neon Lime */
+    color: #000;
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    transform: rotate(0deg);
+}
+
+/* 5. Orange Pill (UX Design) for Backend */
+.shape-pill-orange {
+    bottom: 25%;
+    left: 40%;
+    border: 2px solid #FF5F1F;
+    /* Neon Orange */
+    color: #FF5F1F;
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    background: rgba(255, 95, 31, 0.1);
+    transform: rotate(3deg);
+}
+
+/* 6. Cyan Pill (UI Design) for UI/UX */
+.shape-pill-cyan {
+    bottom: 15%;
+    right: 25%;
+    background-color: #00E5FF;
+    /* Cyan */
+    color: #000;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transform: rotate(-4deg);
+}
+
+/* 7. Red Pixel Text (8PX) for Grad Year */
+.shape-text-red {
+    bottom: 18%;
+    right: 5%;
+    color: #FF2A2A;
+    /* Pixel Red */
+    font-family: 'Courier New', monospace;
+    /* Monospace for pixel feel */
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    transform: rotate(0deg);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    box-shadow: none;
+    /* No shadow box for text */
+}
+
+@media (max-width: 768px) {
+    .shape-icon-square {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        left: 5%;
+    }
+
+    .shape-sticker-purple {
+        font-size: 0.8rem;
+        padding: 10px;
+        right: 10%;
+    }
+
+    .skill-element {
+        transform: scale(0.8) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title-massive {
+        font-size: 18vw;
+    }
+
+    .skill-badge {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+    }
+}
+
+/* Gallery Overlay */
+.gallery-item {
+    position: relative;
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.gallery-item:hover .overlay i {
+    opacity: 1;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+.modal-content img {
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+/* Masonry Gallery Layout */
+.masonry-grid {
+    column-count: 1;
+    column-gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1200px) {
+    .masonry-grid {
+        column-count: 3;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.masonry-item img {
+    height: auto !important;
+    object-fit: contain !important;
+}
