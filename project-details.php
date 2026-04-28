@@ -235,6 +235,32 @@ $projects = [
         'image_path' => 'assets/img/furniture_cover.png',
         'image_gradient' => 'linear-gradient(45deg, #9b59b6, #8e44ad)',
         'icon' => 'fa-couch'
+    ],
+    'bmw' => [
+        'title' => 'BMW Used Car Price Predictor',
+        'subtitle' => 'Data Analytics & Machine Learning',
+        'description' => 'This project was developed using a combination of data analytics, machine learning, and visualization tools to predict the prices of BMW used cars. It utilizes a dataset of BMW used cars to train a predictive model.',
+        'tech_stack' => ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Scikit-learn', 'Power BI', 'Google Colab'],
+        'features' => [
+            'Cloud-based Python coding environment for data preprocessing and evaluation.',
+            'Data loading, cleaning, and manipulation using Pandas and NumPy.',
+            'Data visualization (scatter plots, feature importance) using Matplotlib.',
+            'Machine learning model training (Random Forest Regressor) with Scikit-learn.',
+            'Interactive 3-page dashboard built with Power BI Desktop for insights.'
+        ],
+        'gallery' => [
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 000909.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 001010.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 001355.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 001930.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 002054.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 002136.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 004802.png',
+            'assets/img/BMW price predictor/Screenshot 2026-04-24 005305.png'
+        ],
+        'image_path' => 'assets/img/BMW price predictor/cover.png',
+        'image_gradient' => 'linear-gradient(45deg, #2980b9, #2c3e50)',
+        'icon' => 'fa-car'
     ]
 ];
 

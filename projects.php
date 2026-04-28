@@ -238,7 +238,36 @@
             </div>
         </div>
 
+        <hr class="border-secondary border-opacity-25 my-5">
 
+        <!-- BMW Price Predictor -->
+        <div class="row g-5 align-items-center mb-5" data-aos="fade-up">
+            <div class="col-lg-6 order-lg-2">
+                <a href="project-details.php?id=bmw"
+                    class="glass-card position-relative overflow-hidden p-0 d-block text-decoration-none"
+                    style="aspect-ratio: 16/9;">
+                    <div class="w-100 h-100 bg-dark d-flex align-items-center justify-content-center overflow-hidden">
+                        <img src="assets/img/BMW price predictor/cover.png" alt="BMW Price Predictor Cover"
+                            class="w-100 h-100 object-fit-cover" style="transition: transform 0.5s ease;">
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <a href="project-details.php?id=bmw" class="text-decoration-none text-white">
+                    <h3 class="fw-bold mb-3">BMW Used Car Price Predictor</h3>
+                </a>
+                <p class="text-muted mb-4">
+                    Developed using a combination of data analytics, machine learning, and visualization tools to predict BMW used car prices.
+                </p>
+                <div class="mb-4">
+                    <span class="badge bg-primary bg-opacity-25 text-primary me-2 mb-2">Python</span>
+                    <span class="badge bg-primary bg-opacity-25 text-primary me-2 mb-2">Machine Learning</span>
+                    <span class="badge bg-primary bg-opacity-25 text-primary me-2 mb-2">Power BI</span>
+                </div>
+                <a href="project-details.php?id=bmw" class="btn btn-outline-glass">View Details <i
+                        class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
 
     </div>
 </section>
